@@ -1,0 +1,31 @@
+# humanstxt.org/
+# The humans responsible & technology colophon
+
+# TEAM
+
+    <Gogo Ibimina Felix>    -- <Developer> -- <@loonetgf>
+    <Edet Emmanuel Asuquo>  -- <Developer> -- <@EDDYOZONE>
+    <>                      -- <Designer>  -- <>
+    <Gideon-Yebei>          -- <Developer> -- <@ECHOsOdyssey>
+    ....
+
+# THANKS
+
+    <Gogo Ibimina Felix>
+    <Edet Emmanuel Asuquo>
+    <Gideon-Yebei>
+    ....
+
+# TECHNOLOGY COLOPHON
+
+  # Frontend
+
+    CSS3, HTML5, JavaScript
+    VueJS, Bootstrap, TypeScript, jsx, scss
+    playwright - tests
+
+  # Backend
+
+    NodeJS, Express, TypeScript
+    Jest - tests
+

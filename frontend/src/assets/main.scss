@@ -1,0 +1,24 @@
+// @tailwind base;
+// @tailwind components;
+// @tailwind utilities;
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap/scss/bootstrap-reboot';
+@import 'mdb-vue-ui-kit/css/mdb.min.css';
+
+.form-check-input {
+  background-color: transparent !important;
+}
+.form-check-input:active {
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+.form-check-input:checked {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+.form-label {
+  background-color: transparent !important;
+}
+label {
+  background-color: transparent !important;
+}
