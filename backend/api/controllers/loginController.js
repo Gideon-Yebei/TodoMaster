@@ -1,9 +1,17 @@
+// Import necessary modules
 import bcrypt from 'bcrypt';
+import connectDB from '../configs/connect.js';
 import User from '../models/User.js';
-import mongoose from 'mongoose';
 
-mongoose.connect('mongodb://localhost:27017/todomaster');
+// Connect to the database
+connectDB();
 
+/**
+ * Authenticates a user by email and password.
+ * @param {string} email - The email of the user.
+ * @param {string} password - The password of the user.
+ * @returns {Promise<Object|null>} - The authenticated user object, or null if authentication fails.
+ */
 export async function authenticateUser(email, password) {
   // Find the user by email
   const user = await User.findOne({ email });
@@ -14,7 +22,7 @@ export async function authenticateUser(email, password) {
   }
 
   // If the user's password is not stored or the provided password is incorrect, return null
-  if (!user.password || !await bcrypt.compare(password, user.password)) {
+  if (!user.password || !(await bcrypt.compare(password, user.password))) {
     return null;
   }
 

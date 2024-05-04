@@ -12,9 +12,16 @@ export const useAuthStore = defineStore({
      * Currently logged in user.
      * @type {Object|null}
      */
-    user: null
+    user: JSON.parse(localStorage.getItem('user')) || null
   }),
   actions: {
+    /**
+     * Saves the user to localStorage.
+     */
+    saveUser() {
+      localStorage.setItem('user', JSON.stringify(this.user))
+		},
+
     /**
      * Performs the login process.
      * @param {Object} params - Login parameters.
@@ -32,17 +39,21 @@ export const useAuthStore = defineStore({
 
         if (response.status === 200) {
           console.log('Login successful, setting user...') // TODO: Remove this line
-          this.user = response.data.user
+					this.user = response.data.user
+					this.saveUser()
+          const date = new Date()
           if (rememberMe) {
             console.log('Remember me is checked, saving email and token to cookie...') // TODO: Remove this line
-            // Save email and token to cookie
-            document.cookie = `email_${email}=${email}; path=/`
-            document.cookie = `token_${email}=${response.data.token}; path=/`
+            // Save token to cookie for 1 day
+            date.setDate(date.getDate() + 1)
+            document.cookie = `token_${email}=${response.data.token}; expires=${date.toUTCString()}; path=/`
           } else {
-            console.log('Remember me is not checked, removing email and token from cookie...') // TODO: Remove this line
-            // Remove email and token from cookie
-            document.cookie = `email_${email}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`
-            document.cookie = `token_${email}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`
+            console.log(
+              'Remember me is not checked, saving email and token to cookie for 1 hour...'
+            ) // TODO: Remove this line
+            // Save token to cookie for 1 hour
+            date.setHours(date.getHours() + 1)
+            document.cookie = `token_${email}=${response.data.token}; expires=${date.toUTCString()}; path=/`
           }
 
           // Navigate to /home
@@ -90,10 +101,9 @@ export const useAuthStore = defineStore({
 
         if (response.status === 200) {
           console.log('Signup successful, setting user...') // TODO: Remove this line
-          this.user = response.data.user
-          console.log('Saving email to cookie...') // TODO: Remove this line
-          // Save email to cookie
-          document.cookie = `email_${email}=${email}; path=/`
+					this.user = response.data.user
+					this.saveUser()
+          console.log('Saving token to cookie...') // TODO: Remove this line
           // Navigate to /home
           router.push('/home')
         } else {
@@ -123,9 +133,69 @@ export const useAuthStore = defineStore({
      * Performs the logout process.
      */
     logout() {
-      console.log('Logging out, removing user and email from local storage...') // TODO: Remove this line
-      this.user = null
-      localStorage.removeItem('email')
+      // Save email before setting user to null
+      const email = this.user.email
+			this.user = null
+			localStorage.removeItem('user')
+      // TODO: Remove this verbose logging later
+      console.log('Logging out user:', email)
+      // Remove token from cookies
+      const cookieName = `token_${email}`
+      console.log('Deleting cookie:', cookieName)
+      document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`
+      console.log('Deleted cookie:', cookieName)
+      // Check if cookie was deleted
+      const allCookies = document.cookie.split('; ')
+      const tokenCookie = allCookies.find((cookie) => cookie.startsWith(cookieName))
+      if (tokenCookie) {
+        console.error('Failed to delete cookie:', tokenCookie)
+      } else {
+        console.log('Successfully deleted cookie:', cookieName)
+      }
+      // Redirect to login page
+      router.push('/')
+    },
+    created() {
+      console.log('Checking if user is already logged in...') // TODO: Remove this line
+      const allCookies = document.cookie.split('; ')
+      const email = this.user.email
+      const tokenCookie = allCookies.find((cookie) => cookie.startsWith(`token_${email}`))
+      if (tokenCookie) {
+        console.log('Found token cookie:', tokenCookie) // TODO: Remove this line
+        const token = tokenCookie.split('=')[1]
+        const payload = JSON.parse(atob(token.split('.')[1]))
+        const now = Math.floor(Date.now() / 1000)
+        if (payload.exp > now) {
+          console.log('Token is still valid, setting user...') // TODO: Remove this line
+          this.user = payload.user
+        } else {
+          console.log('Token has expired, logging out...') // TODO: Remove this line
+          this.logout()
+        }
+      } else {
+        console.log('No token cookie found.') // TODO: Remove this line
+      }
+    },
+    checkLoginStatus() {
+      console.log('Checking if user is already logged in...') // TODO: Remove this line
+      const allCookies = document.cookie.split('; ')
+      const email = this.user?.email
+      const tokenCookie = allCookies.find((cookie) => cookie.startsWith(`token_${email}`))
+      if (tokenCookie) {
+        console.log('Found token cookie:', tokenCookie) // TODO: Remove this line
+        const token = tokenCookie.split('=')[1]
+        const payload = JSON.parse(atob(token.split('.')[1]))
+        const now = Math.floor(Date.now() / 1000)
+        if (payload.exp > now) {
+          console.log('Token is still valid, setting user...') // TODO: Remove this line
+          this.user = payload.user
+        } else {
+          console.log('Token has expired, logging out...') // TODO: Remove this line
+          this.logout()
+        }
+      } else {
+        console.log('No token cookie found.') // TODO: Remove this line
+      }
     }
   }
 })

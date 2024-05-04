@@ -1,21 +1,33 @@
+// Import necessary modules
 import bodyParser from 'body-parser';
 import cors from 'cors';
-import { config } from 'dotenv';
+import dotenv from 'dotenv';
 import express from 'express';
-config();
 
+// Load environment variables from .env file
+dotenv.config();
+
+/**
+ * Express application instance.
+ *
+ * @type {import('express').Express}
+ */
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
+// Import the login and signup routers
 import loginRouter from './api/routes/loginRouter.js';
-app.use('/login', loginRouter); // use the login router
-
 import signupRouter from './api/routes/signupRouter.js';
-app.use('/signup', signupRouter); // use the signup router
 
+// Use the login and signup routers for the '/login' and '/signup' paths, respectively
+app.use('/login', loginRouter);
+app.use('/signup', signupRouter);
+
+// Define a GET route for the root path ('/')
 app.get('/', (req, res) => {
   res.json({ message: 'Hello, World!' });
 });
 
+// Export the Express application
 export default app;

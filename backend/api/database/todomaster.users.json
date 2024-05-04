@@ -1,0 +1,36 @@
+[{
+  "_id": {
+    "$oid": "6637634af5a9982cc4844b09"
+  },
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john@example.com",
+  "password": "$2b$10$7MyW2N/b3u3nTW/89Y/FVu3b1aAAnOUmRHJH4prSwGx9nKk/scpVW"
+},
+{
+  "_id": {
+    "$oid": "6637634af5a9982cc4844b0a"
+  },
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "jane@example.com",
+  "password": "$2b$10$LBHBdoACcz3Tghlv0dofR.sTnkyMcwJEseDNF45JwA6v.8dIwcedu"
+},
+{
+  "_id": {
+    "$oid": "6637634af5a9982cc4844b0b"
+  },
+  "firstName": "Bob",
+  "lastName": "Smith",
+  "email": "bob@example.com",
+  "password": "$2b$10$54iDiiCrmgEVHgt3WLeemOGylli6l8vV.rRQ5RAAtPVGFHuzyKAlu"
+},
+{
+  "_id": {
+    "$oid": "6637634af5a9982cc4844b0c"
+  },
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "email": "alice@example.com",
+  "password": "$2b$10$Vs.JtBZePPjRae.Ie1PniueFAcGNSArZBpBI3mfIQV5h3HYFYbNOi"
+}]

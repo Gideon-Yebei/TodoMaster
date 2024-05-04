@@ -100,7 +100,7 @@
               <hr class="" />
               <div class="col">
                 <!-- reset password -->
-                <router-link to="/reset-password" class="text-info">
+                <router-link to="/reset" class="text-info">
                   <span class="text-info">Forgot password?</span>
                 </router-link>
               </div>
@@ -187,11 +187,10 @@
     </div>
   </div>
 </template>
-
 <script>
 import { useAuthStore } from '@/stores/auth'
 import { MDBBtn } from 'mdb-vue-ui-kit'
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue' // Import onMounted
 
 export default {
   components: {
@@ -211,7 +210,6 @@ export default {
     const login = () => {
       auth.login({ email: email.value, password: password.value, rememberMe: rememberMe.value })
       if (rememberMe.value) {
-        // TODO: Save email to local storage, save session token to local storage
         localStorage.setItem('email', email.value)
       } else {
         localStorage.removeItem('email')
@@ -219,14 +217,27 @@ export default {
     }
 
     const signup = () => {
-      auth.signup({ firstName: firstName.value, lastName: lastName.value, email: email.value, password: password.value })
+      auth.signup({
+        firstName: firstName.value,
+        lastName: lastName.value,
+        email: email.value,
+        password: password.value
+      })
       if (termsAccepted.value) {
-        // TODO: Save email to local storage, save session token to local storage
         localStorage.setItem('email', email.value)
       } else {
         localStorage.removeItem('email')
       }
     }
+
+    onMounted(async () => {
+      console.log('AuthView mounted')
+      try {
+        await auth.checkLoginStatus()
+      } catch (error) {
+        console.error('Error checking login status:', error)
+      }
+    })
 
     return {
       showLogin,
@@ -243,10 +254,6 @@ export default {
 
   created() {
     console.log('AuthView created')
-  },
-
-  mounted() {
-    console.log('AuthView mounted')
   },
 
   updated() {

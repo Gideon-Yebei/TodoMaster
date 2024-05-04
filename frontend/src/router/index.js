@@ -8,9 +8,14 @@ const routes = [
     component: AuthView
   },
   {
+    path: '/reset',
+    name: 'Reset',
+    component: () => import('../views/ResetView.vue')
+  },
+  {
     path: '/home',
     name: 'Home',
-    component: () => import('../views/HomeView.jsx')
+    component: () => import('../views/HomeView.vue')
   }
 ]
 

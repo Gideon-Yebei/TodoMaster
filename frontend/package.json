@@ -11,6 +11,7 @@
     "format": "prettier --write '**/*.{js,jsx,vue,ts,tsx,json,css,scss,md,yml,webmanifest}'"
   },
   "dependencies": {
+    "axios": "^1.6.8",
     "bootstrap": "^5.3.3",
     "mdb-vue-ui-kit": "^5.0.0",
     "pinia": "^2.1.7",
