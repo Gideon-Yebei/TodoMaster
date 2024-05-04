@@ -11,6 +11,9 @@ app.use(bodyParser.json());
 import loginRouter from './api/routes/loginRouter.js';
 app.use('/login', loginRouter); // use the login router
 
+import signupRouter from './api/routes/signupRouter.js';
+app.use('/signup', signupRouter); // use the signup router
+
 app.get('/', (req, res) => {
   res.json({ message: 'Hello, World!' });
 });

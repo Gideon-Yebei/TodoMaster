@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 
 const HomeView = () => {
   return (
@@ -12,10 +12,9 @@ const HomeView = () => {
           </span>
         </div>
       </header>
-      <main>
-      </main>
+      <main></main>
     </div>
-  );
+  )
 }
 
-export default HomeView;
+export default HomeView

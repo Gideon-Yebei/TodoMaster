@@ -49,7 +49,11 @@
             </div>
           </div>
           <div class="my-4">
-            <form v-if="showLogin" @submit.prevent="login" class="form-floating">
+            <form
+              v-if="showLogin"
+              @submit.prevent="login({ email, password })"
+              class="form-floating"
+            >
               <div class="form-floating mb-3">
                 <input
                   v-model="email"
@@ -185,27 +189,55 @@
 </template>
 
 <script>
+import { useAuthStore } from '@/stores/auth'
 import { MDBBtn } from 'mdb-vue-ui-kit'
-export default {
-  data() {
-    return {
-      showLogin: true,
-      firstName: '',
-      lastName: '',
-      email: '',
-      password: '',
-      rememberMe: false,
-      termsAccepted: false
-    }
-  },
+import { ref } from 'vue'
 
+export default {
   components: {
     MDBBtn
   },
 
-  methods: {
-    login() {
-      console.log('login')
+  setup() {
+    const auth = useAuthStore()
+    const showLogin = ref(true)
+    const firstName = ref('')
+    const lastName = ref('')
+    const email = ref('')
+    const password = ref('')
+    const rememberMe = ref(false)
+    const termsAccepted = ref(false)
+
+    const login = () => {
+      auth.login({ email: email.value, password: password.value, rememberMe: rememberMe.value })
+      if (rememberMe.value) {
+        // TODO: Save email to local storage, save session token to local storage
+        localStorage.setItem('email', email.value)
+      } else {
+        localStorage.removeItem('email')
+      }
+    }
+
+    const signup = () => {
+      auth.signup({ firstName: firstName.value, lastName: lastName.value, email: email.value, password: password.value })
+      if (termsAccepted.value) {
+        // TODO: Save email to local storage, save session token to local storage
+        localStorage.setItem('email', email.value)
+      } else {
+        localStorage.removeItem('email')
+      }
+    }
+
+    return {
+      showLogin,
+      firstName,
+      lastName,
+      email,
+      password,
+      rememberMe,
+      termsAccepted,
+      login,
+      signup
     }
   },
 
